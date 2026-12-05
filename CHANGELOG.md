@@ -4,6 +4,8 @@
 
 CHANGE: the composer now sends on ctrl+enter (cmd+enter on macOS), matching mega. enter and shift+enter both insert a newline, so a stray enter no longer sends a half-written prompt. the placeholder names the shortcut.
 
+CHANGE: the composer no longer grows until it covers the conversation. it rests at one line and opens when you type, or when focus returns to a draft, to a height you set by dragging its top edge (remembered in this browser). it grows with long text to 60% of the window, then scrolls. it closes when you click or tab away, keeping the draft. ctrl+space puts the cursor in it from anywhere on the page. all of this matches mega's reply box.
+
 ## v0.1.2
 
 FIX: typing in the composer no longer slows down as a conversation grows. every keystroke used to re-render the whole transcript, re-parsing each message's markdown and re-highlighting every code block; the draft now lives in its own composer component, and committed messages re-render only when they change. streaming benefits too: each delta re-renders only the in-progress reply instead of the full history.

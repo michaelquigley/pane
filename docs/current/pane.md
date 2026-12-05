@@ -450,6 +450,8 @@ ui/
         └── SystemPromptEditor.tsx
 ```
 
+**the composer** follows mega's reply box. ctrl+enter (cmd+enter on macOS) sends; enter and shift+enter insert a newline. ctrl+space puts the cursor in it from anywhere on the page, except while a modal is open. it rests at one line showing the start of any draft, and opens at the first character typed or when focus enters it holding a draft. focus on an empty box doesn't open it, so the focus pane returns after each turn leaves it closed. open, it takes a remembered height (`pane:composerHeight` in localStorage, default 173px, set by the drag handle on its top edge or the handle's arrow keys), grows with its content to 60% of the viewport, then scrolls. it closes when focus moves to another control, on a press outside it, and on a successful send; the draft is kept. as it resizes, the transcript keeps the line just above it in place, so a reader at the bottom stays there.
+
 #### frontend types
 
 the shapes the frontend works with (`ui/src/types.ts`), abbreviated:

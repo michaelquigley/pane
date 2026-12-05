@@ -864,7 +864,6 @@ body {
 }
 
 .chat-input {
-  flex: 1;
   background: var(--bg);
   color: var(--fg);
   border: 1px solid var(--border);
@@ -874,8 +873,51 @@ body {
   font-size: 0.9375rem;
   resize: none;
   line-height: 1.7;
-  min-height: 173px;
   overflow: hidden;
+  display: block;
+  width: 100%;
+}
+
+/* the box and its drag handle; the box sizes itself (ChatView's fit). */
+.composer-box {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.input-area.expanded .chat-input {
+  overflow-y: auto;
+}
+
+/* the drag handle on the open box's top edge sets its remembered height. */
+.drag-handle {
+  cursor: ns-resize;
+  height: 10px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: -5px;
+  z-index: 1;
+}
+
+.drag-handle::after {
+  background: var(--border);
+  border-radius: 2px;
+  content: '';
+  height: 3px;
+  left: calc(50% - 16px);
+  position: absolute;
+  top: 3px;
+  width: 32px;
+}
+
+.drag-handle:hover::after,
+.drag-handle:focus-visible::after {
+  background: var(--accent);
+}
+
+.drag-handle:focus-visible {
+  outline: none;
 }
 
 .chat-input:focus {
