@@ -45,7 +45,7 @@ async function mount() {
   return view
 }
 
-const composer = () => screen.getByPlaceholderText('Send a message...') as HTMLTextAreaElement
+const composer = () => screen.getByPlaceholderText('Message (Ctrl+Enter to send)') as HTMLTextAreaElement
 const sendButton = () => screen.getByRole('button', { name: 'Send' }) as HTMLButtonElement
 const modelSelect = () => screen.getByLabelText('model') as HTMLSelectElement
 

@@ -64,7 +64,7 @@ function view(overrides: Partial<Parameters<typeof ChatView>[0]> = {}) {
 describe('transcript rendering', () => {
   it('typing in the composer re-renders no markdown', () => {
     render(view())
-    const composer = screen.getByPlaceholderText('Send a message...') as HTMLTextAreaElement
+    const composer = screen.getByPlaceholderText('Message (Ctrl+Enter to send)') as HTMLTextAreaElement
     markdown.renders = 0
 
     for (const draft of ['h', 'he', 'hel', 'hell', 'hello']) {

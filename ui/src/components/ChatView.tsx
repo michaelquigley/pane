@@ -140,8 +140,11 @@ function Composer({ isStreaming, preparing, canSend, messageCount, onSend, onAbo
     }
   }, [isStreaming, messageCount])
 
+  // ctrl+enter (cmd+enter on macOS) sends, as in mega. enter and
+  // shift+enter fall through to the textarea and insert a newline, so a
+  // draft is never sent by a stray enter.
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       e.preventDefault()
       void handleSend()
     }
@@ -167,7 +170,8 @@ function Composer({ isStreaming, preparing, canSend, messageCount, onSend, onAbo
           resizeTextarea(e.target)
         }}
         onKeyDown={handleKeyDown}
-        placeholder="Send a message..."
+        placeholder="Message (Ctrl+Enter to send)"
+        aria-keyshortcuts="Control+Enter"
         rows={1}
         disabled={isStreaming || preparing}
       />
